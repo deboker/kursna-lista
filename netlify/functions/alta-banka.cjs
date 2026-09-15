@@ -12,7 +12,6 @@ exports.handler = async function(event, context) {
 
     const $ = cheerio.load(response.data);
     const exchangeRates = [];
-    const today = new Date().toISOString().split('T')[0];
 
     // Find the table with wpDataTable class
     const table = $('.wpDataTable');
@@ -64,7 +63,7 @@ exports.handler = async function(event, context) {
           currency: rate.currency,
           buyingRate: rate.buyingRate,
           sellingRate: rate.sellingRate,
-          date: today
+          date: [rate.date.getFullYear(), String(rate.date.getMonth() + 1).padStart(2, '0'), String(rate.date.getDate()).padStart(2, '0')].join('-')
         });
       });
     }

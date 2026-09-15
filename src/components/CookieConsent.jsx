@@ -1,93 +1,29 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
-function CookieConsent() {
+export default function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
-
   useEffect(() => {
-    // Check if user has already accepted/rejected cookies
-    const cookieConsent = localStorage.getItem("cookieConsent");
-    if (!cookieConsent) {
-      // Show popup after a short delay for better UX
-      setTimeout(() => {
-        setIsVisible(true);
-      }, 1000);
-    }
+    try { setIsVisible(!localStorage.getItem("cookieConsent")); } catch { setIsVisible(true); }
+    const reopen = () => setIsVisible(true);
+    window.addEventListener("cookie-settings", reopen);
+    return () => window.removeEventListener("cookie-settings", reopen);
   }, []);
-
-  const handleAccept = () => {
-    localStorage.setItem("cookieConsent", "accepted");
+  function choose(accepted) {
+    try { localStorage.setItem("cookieConsent", accepted ? "accepted" : "rejected"); } catch { /* Consent still applies for this page. */ }
+    window.gtag?.("consent", "update", {
+      analytics_storage: accepted ? "granted" : "denied",
+      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    });
     setIsVisible(false);
-    // Enable analytics and ads if needed
-    if (window.gtag) {
-      window.gtag("consent", "update", {
-        analytics_storage: "granted",
-        ad_storage: "granted",
-        ad_user_data: "granted",
-        ad_personalization: "granted",
-      });
-    }
-  };
-
-  const handleReject = () => {
-    localStorage.setItem("cookieConsent", "rejected");
-    setIsVisible(false);
-    // Disable analytics and ads
-    if (window.gtag) {
-      window.gtag("consent", "update", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
-    }
-  };
-
+  }
   if (!isVisible) return null;
-
   return (
-    <div className="cookie-consent-overlay">
+    <aside className="cookie-consent-overlay" aria-label="Podešavanja privatnosti">
       <div className="cookie-consent-popup">
-        <div className="cookie-consent-header">
-          <h3>🍪 Kolačići (Cookies)</h3>
-        </div>
-        <div className="cookie-consent-body">
-          <p>
-            Koristimo kolačiće da bismo poboljšali vaše iskustvo na našem sajtu.
-            Kolačići nam pomažu da analiziramo kako koristite sajt i da vam prikažemo
-            relevantne oglase putem Google AdSense.
-          </p>
-          <p>
-            Prihvatanjem kolačića, dozvoljavate nam da koristimo Google Analytics
-            za analizu poseta i Google AdSense za prikazivanje oglasa. Više informacija
-            možete pronaći u našoj{" "}
-            <Link to="/politika-privatnosti" onClick={() => setIsVisible(false)}>
-              Politici privatnosti
-            </Link>.
-          </p>
-          <div className="cookie-types">
-            <div className="cookie-type">
-              <strong>Neophodni:</strong> Omogućavaju osnovne funkcije sajta
-            </div>
-            <div className="cookie-type">
-              <strong>Analitički:</strong> Google Analytics za analizu korišćenja
-            </div>
-            <div className="cookie-type">
-              <strong>Oglašivački:</strong> Google AdSense za prikazivanje oglasa
-            </div>
-          </div>
-        </div>
-        <div className="cookie-consent-actions">
-          <button className="cookie-btn cookie-btn-accept" onClick={handleAccept}>
-            Prihvatam
-          </button>
-          <button className="cookie-btn cookie-btn-reject" onClick={handleReject}>
-            Odbijam
-          </button>
-        </div>
+        <div className="cookie-consent-body"><p>Dozvoljavate li analitičke kolačiće za Google Analytics? Pregled kurseva radi i bez njih. Oglasi su trenutno isključeni. <Link to="/politika-privatnosti" onClick={() => setIsVisible(false)}>Politika privatnosti</Link>.</p></div>
+        <div className="cookie-consent-actions"><button className="cookie-btn cookie-btn-accept" onClick={() => choose(true)}>Prihvatam analitiku</button><button className="cookie-btn cookie-btn-reject" onClick={() => choose(false)}>Odbijam</button></div>
       </div>
-    </div>
+    </aside>
   );
 }
-
-export default CookieConsent;

@@ -24,14 +24,14 @@
     />
 
     <!-- Primary Meta Tags -->
-    <title>Kursna Lista - Uporedi Devizne Kurseve Svih Banaka u Srbiji</title>
+    <title>Kursna Lista - Uporedi Devizne Kurseve Banaka u Srbiji</title>
     <meta
       name="title"
-      content="Kursna Lista - Uporedi Devizne Kurseve Svih Banaka u Srbiji"
+      content="Kursna Lista - Uporedi Devizne Kurseve Banaka u Srbiji"
     />
     <meta
       name="description"
-      content="Uporedite devizne kurseve svih banaka u Srbiji na jednom mestu. Kursna lista za EUR, USD, CHF, GBP i druge valute. Ažurno i precizno."
+      content="Uporedite devizne kurseve dostupnih banaka u Srbiji na jednom mestu. Kursna lista za EUR, USD, CHF, GBP i druge valute. Vodič za čitanje kursne liste i informativni kalkulator."
     />
     <meta
       name="keywords"
@@ -47,11 +47,11 @@
     <meta property="og:site_name" content="Kursna Lista" />
     <meta
       property="og:title"
-      content="Kursna Lista - Uporedi Devizne Kurseve Svih Banaka u Srbiji"
+      content="Kursna Lista - Uporedi Devizne Kurseve Banaka u Srbiji"
     />
     <meta
       property="og:description"
-      content="Uporedite devizne kurseve svih banaka u Srbiji na jednom mestu. Kursna lista za EUR, USD, CHF, GBP i druge valute."
+      content="Uporedite devizne kurseve dostupnih banaka u Srbiji na jednom mestu. Kursna lista za EUR, USD, CHF, GBP i druge valute."
     />
     <meta
       property="og:image"
@@ -71,11 +71,11 @@
     <meta name="twitter:url" content="https://kursnalista.live" />
     <meta
       name="twitter:title"
-      content="Kursna Lista - Uporedi Devizne Kurseve Svih Banaka u Srbiji"
+      content="Kursna Lista - Uporedi Devizne Kurseve Banaka u Srbiji"
     />
     <meta
       name="twitter:description"
-      content="Uporedite devizne kurseve svih banaka u Srbiji na jednom mestu. Kursna lista za EUR, USD, CHF, GBP i druge valute."
+      content="Uporedite devizne kurseve dostupnih banaka u Srbiji na jednom mestu. Kursna lista za EUR, USD, CHF, GBP i druge valute."
     />
     <meta
       name="twitter:image"
@@ -93,13 +93,14 @@
         dataLayer.push(arguments);
       }
 
-      var storedConsent = localStorage.getItem("cookieConsent");
+      var storedConsent = null;
+      try { storedConsent = localStorage.getItem("cookieConsent"); } catch {}
       var consentGranted = storedConsent === "accepted";
       gtag("consent", "default", {
         analytics_storage: consentGranted ? "granted" : "denied",
-        ad_storage: consentGranted ? "granted" : "denied",
-        ad_user_data: consentGranted ? "granted" : "denied",
-        ad_personalization: consentGranted ? "granted" : "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
         wait_for_update: 500,
       });
     </script>
@@ -115,12 +116,8 @@
       gtag("config", "G-8VVQ2NHE05");
     </script>
 
-    <!-- Google AdSense -->
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9833972301970110"
-      crossorigin="anonymous"
-    ></script>
+    <!-- Verify ownership without loading ads on utility/error/loading screens. -->
+    <meta name="google-adsense-account" content="ca-pub-9833972301970110" />
   </head>
   <body>
     <div id="root"></div>

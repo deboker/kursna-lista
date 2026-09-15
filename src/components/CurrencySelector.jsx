@@ -1,13 +1,14 @@
-function CurrencySelector({ selectedCurrency, onCurrencyChange, onShowResults, loading, error }) {
+function CurrencySelector({ selectedCurrency, onCurrencyChange }) {
   const handleCurrencyChange = (e) => {
     onCurrencyChange(e.target.value);
   };
 
   return (
     <div className="currency-selector">
-      <label>Izaberite valutu:</label>
+      <label htmlFor="currency">Izaberite valutu:</label>
       <div className="selector-controls">
         <select
+          id="currency"
           value={selectedCurrency}
           onChange={handleCurrencyChange}
         >
@@ -29,9 +30,7 @@ function CurrencySelector({ selectedCurrency, onCurrencyChange, onShowResults, l
           <option value="RUB">RUB - Ruska rublja</option>
           <option value="TRY">TRY - Turska lira</option>
         </select>
-        <button onClick={onShowResults} className="show-results-btn" disabled={loading}>
-          {loading ? "⏳ Učitavanje..." : error ? "❌ Greška" : "Prikaži rezultat"}
-        </button>
+
       </div>
     </div>
   );

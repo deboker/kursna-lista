@@ -16,7 +16,7 @@ function Disclaimer() {
         </div>
 
         <section className="legal-content">
-          <p className="last-updated">Poslednje ažurirano: 1. novembar 2025.</p>
+          <p className="last-updated">Poslednje ažurirano: 15. septembar 2026.</p>
 
           <h2>1. Opšte Odricanje</h2>
           <p>
@@ -29,8 +29,8 @@ function Disclaimer() {
           <h3>2.1 Informativni Karakter</h3>
           <p>
             Svi devizni kursevi prikazani na našem sajtu su <strong>isključivo informativnog karaktera</strong>.
-            Ovi kursevi se automatski prikupljaju sa zvaničnih izvora (Narodna Banka Srbije i
-            veb sajtova komercijalnih banaka), ali mogu biti:
+            Ovi kursevi se automatski prikupljaju sa javnih kursnih lista i posredničkih
+            servisa navedenih u metodologiji na početnoj stranici, ali mogu biti:
           </p>
           <ul>
             <li>Zastareli ili neažurni u trenutku pregleda</li>
@@ -86,8 +86,8 @@ function Disclaimer() {
             Podaci o deviznim kursevima se prikupljaju sa sledećih izvora:
           </p>
           <ul>
-            <li>Narodna Banka Srbije (zvanični sajt)</li>
-            <li>Zvanični web sajtovi komercijalnih banaka u Srbiji</li>
+            <li>Referentni podaci NBS preko nezavisnog servisa kurs.resenje.org</li>
+            <li>Javne kursne liste banaka i stranica nle.in.rs za Addiko</li>
           </ul>
           <p>
             Ne odgovaramo za tačnost podataka objavljenih na izvornim sajtovima niti za eventualne
@@ -111,7 +111,7 @@ function Disclaimer() {
 
           <h2>7. Oglašavanje</h2>
           <p>
-            Naš sajt prikazuje oglase putem Google AdSense servisa. Prikazivanje oglasa ne predstavlja:
+            Google AdSense oglasi su trenutno isključeni. Eventualno buduće prikazivanje oglasa ne predstavlja:
           </p>
           <ul>
             <li>Preporuku ili podršku za oglašene proizvode ili usluge</li>

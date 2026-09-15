@@ -34,7 +34,7 @@ exports.handler = async function(event, context) {
             exchangeRates.push({
               bank: "Addiko Bank",
               currency: currency,
-              buyingRate: buyingRate > 0 ? buyingRate.toFixed(4) : sellingRate.toFixed(4),
+              buyingRate: buyingRate > 0 ? buyingRate.toFixed(4) : null,
               sellingRate: sellingRate.toFixed(4),
               date: date
             });

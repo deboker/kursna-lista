@@ -961,3 +961,31 @@ h2 {
     font-size: 14px;
   }
 }
+
+/* Keep guidance and source notes readable independently of live data. */
+.site-nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.site-nav a, .exchange-guide a, .data-note a, .about-section a, .converter-note a { color: #a1dca3; text-underline-offset: 3px; }
+.brand { text-decoration: none; }
+.bank-section { margin: 28px 0; }
+.data-note { color: #d3d5dc; line-height: 1.65; font-size: 14px; }
+.exchange-guide { max-width: 960px; margin: 48px auto; padding: 32px; border: 1px solid #444957; border-radius: 12px; background: #202535; color: #e5e7eb; line-height: 1.8; }
+.exchange-guide h2 { text-align: left; font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.exchange-guide h3 { font-size: 21px; color: #f3f4f6; }
+.exchange-guide section { margin-top: 32px; }
+.exchange-guide li { margin-bottom: 14px; }
+.exchange-rate-table caption { padding: 12px; color: #e5e7eb; text-align: left; font-size: 14px; }
+.privacy-settings { text-align: center; padding: 16px 16px 32px; }
+.privacy-settings button { padding: 10px 16px; cursor: pointer; }
+.cookie-consent-popup { max-width: 760px; }
+.cookie-consent-body { padding: 12px 20px; }
+.cookie-consent-actions { padding: 8px 20px 16px; }
+:where(a, button, select, input):focus-visible { outline: 3px solid #a1dca3; outline-offset: 4px; }
+[id] { scroll-margin-top: 100px; }
+@media (max-width: 680px) {
+  .site-header { flex-direction: column; gap: 16px; position: static; }
+  .site-nav { justify-content: center; }
+  .exchange-guide { padding: 20px; }
+  .exchange-guide h2 { font-size: 24px; }
+  .cookie-consent-actions { flex-direction: row; }
+  .cookie-btn { width: auto; flex: 1; }
+}

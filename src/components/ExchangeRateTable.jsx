@@ -1,3 +1,5 @@
+import { positiveRate, middleRate } from "../lib/rates";
+
 const currencyNames = {
   EUR: "Euro",
   USD: "Američki dolar",
@@ -26,88 +28,19 @@ const currencyNames = {
   BYN: "Beloruska rublja"
 };
 
-function ExchangeRateTable({ exchangeRates, selectedCurrency, allBankRates }) {
-  // Filter for selected currency and exclude zero rates
-  const filteredRates = exchangeRates.filter(rate => {
-    const matchesCurrency = selectedCurrency ? rate.currency === selectedCurrency : true;
-    const hasValidRate = parseFloat(rate.buyingRate) > 0 && parseFloat(rate.sellingRate) > 0;
-    return matchesCurrency && hasValidRate;
-  });
-
-  // Find best rates for the selected currency across all banks (excluding NBS)
-  const getBestRates = () => {
-    if (!allBankRates || !selectedCurrency) return null;
-
-    let bestBuyingRate = -Infinity;
-    let bestSellingRate = Infinity;
-
-    // Go through all banks except "Narodna Banka Srbije"
-    Object.entries(allBankRates).forEach(([bankName, bankRates]) => {
-      // Skip NBS as it's only for reference
-      if (bankName === "Narodna Banka Srbije") return;
-
-      if (Array.isArray(bankRates)) {
-        bankRates.forEach(rate => {
-          if (rate.currency === selectedCurrency) {
-            const buying = parseFloat(rate.buyingRate);
-            const selling = parseFloat(rate.sellingRate);
-
-            if (buying > 0 && buying > bestBuyingRate) {
-              bestBuyingRate = buying;
-            }
-            if (selling > 0 && selling < bestSellingRate) {
-              bestSellingRate = selling;
-            }
-          }
-        });
-      }
-    });
-
-    return {
-      bestBuyingRate: bestBuyingRate === -Infinity ? null : bestBuyingRate,
-      bestSellingRate: bestSellingRate === Infinity ? null : bestSellingRate
-    };
-  };
-
-  const bestRates = getBestRates();
-
+function ExchangeRateTable({ exchangeRates, selectedCurrency, referenceOnly = false }) {
+  const rate = exchangeRates.find(row => row.currency === selectedCurrency);
+  if (!rate) return <p className="data-note">Kurs za {selectedCurrency} trenutno nije dostupan iz ovog izvora. Proverite listu na sajtu banke.</p>;
+  const format = value => positiveRate(value) ? Number(value).toFixed(4) : "—";
   return (
     <div className="exchange-rate-table">
       <table>
-        <thead>
-          <tr>
-            <th>Oznaka</th>
-            <th>Naziv</th>
-            <th>Kupovni</th>
-            <th>Srednji</th>
-            <th>Prodajni</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filteredRates.map((rate, index) => {
-            const buying = parseFloat(rate.buyingRate);
-            const selling = parseFloat(rate.sellingRate);
-            const isBestBuying = bestRates && buying === bestRates.bestBuyingRate;
-            const isBestSelling = bestRates && selling === bestRates.bestSellingRate;
-
-            return (
-              <tr key={index}>
-                <td>{rate.currency}</td>
-                <td>{currencyNames[rate.currency] || rate.currency}</td>
-                <td style={isBestBuying ? { color: '#4caf50', fontWeight: 'bold' } : {}}>
-                  {rate.buyingRate}
-                </td>
-                <td>{rate.middleRate || ((parseFloat(rate.buyingRate) + parseFloat(rate.sellingRate)) / 2).toFixed(4)}</td>
-                <td style={isBestSelling ? { color: '#4caf50', fontWeight: 'bold' } : {}}>
-                  {rate.sellingRate}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
+        <caption>{currencyNames[selectedCurrency] || selectedCurrency} · RSD za jedinicu izvorne liste</caption>
+        <thead><tr><th scope="col">Valuta</th><th scope="col">Kupovni</th><th scope="col">{positiveRate(rate.middleRate) ? "Srednji (izvor)" : "Prosek kupovnog i prodajnog"}</th><th scope="col">Prodajni</th></tr></thead>
+        <tbody><tr><td>{rate.currency}</td><td>{referenceOnly ? "—" : format(rate.buyingRate)}</td><td>{format(middleRate(rate))}</td><td>{referenceOnly ? "—" : format(rate.sellingRate)}</td></tr></tbody>
       </table>
+      <p className="data-note">{rate.date ? `Datum iz podatka: ${rate.date}. Proverite datum važenja kod izvora.` : "Datum važenja nije dostupan; proverite kod izvora."}</p>
     </div>
   );
 }
-
 export default ExchangeRateTable;

@@ -17,6 +17,7 @@ exports.handler = async function(event, context) {
             currency: rate.code.toUpperCase(),
             buyingRate: rate.exchange_buy ? rate.exchange_buy.toFixed(4) : rate.exchange_middle.toFixed(4),
             sellingRate: rate.exchange_sell ? rate.exchange_sell.toFixed(4) : rate.exchange_middle.toFixed(4),
+            middleRate: rate.exchange_middle.toFixed(4),
             date: rate.date
           });
         }

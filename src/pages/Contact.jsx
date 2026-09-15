@@ -55,7 +55,7 @@ function Contact() {
           </div>
 
           <div className="contact-section">
-            <h3>Партнерство i Saradnja</h3>
+            <h3>Partnerstvo i Saradnja</h3>
             <p>
               Zainteresovani ste za poslovnu saradnju ili partnerstvo? Kontaktirajte nas na gorenavedenu
               email adresu i rado ćemo razmotriti vašu ponudu.
@@ -63,17 +63,9 @@ function Contact() {
           </div>
 
           <div className="contact-section">
-            <h3>Radno Vreme</h3>
-            <p>
-              Odgovaramo na sve upite radnim danima od 9:00 do 17:00 časova. Trudimo se da na sve
-              poruke odgovorimo u roku od 24-48 sati.
-            </p>
-          </div>
-
-          <div className="contact-section">
             <h3>Često Postavljana Pitanja</h3>
             <p>
-              Pre nego što nas kontaktirate, preporučujemo da pogledate našu <Link to="/">FAQ sekciju</Link> na
+              Pre nego što nas kontaktirate, preporučujemo da pogledate našu <a href="/#faq">FAQ sekciju</a> na
               početnoj stranici gde možete pronaći odgovore na najčešća pitanja.
             </p>
           </div>

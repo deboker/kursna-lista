@@ -36,6 +36,7 @@ exports.handler = async function(event, context) {
               bank: "OTP Banka",
               currency: currency,
               buyingRate: parseFloat(buyingRate).toFixed(4),
+              middleRate: parseFloat(middleRate) > 0 ? parseFloat(middleRate).toFixed(4) : null,
               sellingRate: parseFloat(sellingRate).toFixed(4),
               date: date
             });

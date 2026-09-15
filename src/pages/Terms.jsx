@@ -16,7 +16,7 @@ function Terms() {
         </div>
 
         <section className="legal-content">
-          <p className="last-updated">Poslednje ažurirano: 1. novembar 2025.</p>
+          <p className="last-updated">Poslednje ažurirano: 15. septembar 2026.</p>
 
           <h2>1. Prihvatanje Uslova</h2>
           <p>
@@ -27,8 +27,8 @@ function Terms() {
           <h2>2. Opis Usluge</h2>
           <p>
             Kursna Lista .live pruža uporedni prikaz deviznih kurseva različitih banaka u Srbiji.
-            Podaci se prikupljaju sa zvaničnih izvora (Narodna Banka Srbije i veb sajtovi komercijalnih
-            banaka) i prikazuju se u informativne svrhe.
+            Podaci se preuzimaju sa javnih kursnih lista banaka i posredničkih servisa navedenih
+            u metodologiji na početnoj stranici i prikazuju se u informativne svrhe.
           </p>
 
           <h2>3. Korišćenje Sajta</h2>
@@ -103,8 +103,8 @@ function Terms() {
 
           <h2>9. Oglašavanje</h2>
           <p>
-            Naš sajt prikazuje oglase putem Google AdSense-a. Ne kontrolišemo niti biramo oglase koji
-            se prikazuju. Prikazivanje oglasa ne predstavlja podršku ili preporuku proizvoda ili usluga.
+            Google AdSense oglasi su trenutno isključeni. Ako se prikazivanje oglasa ponovo uvede,
+            relevantne informacije o privatnosti i uslovima biće ažurirane.
           </p>
 
           <h2>10. Izmene Uslova</h2>

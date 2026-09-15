@@ -16,7 +16,7 @@ function Privacy() {
         </div>
 
         <section className="legal-content">
-          <p className="last-updated">Poslednje ažurirano: 1. novembar 2025.</p>
+          <p className="last-updated">Poslednje ažurirano: 15. septembar 2026.</p>
 
           <h2>1. Uvod</h2>
           <p>
@@ -49,8 +49,8 @@ function Privacy() {
 
           <h3>2.3 Google AdSense</h3>
           <p>
-            Na našem sajtu se prikazuju oglasi putem Google AdSense-a. Google može koristiti kolačiće
-            i web beacon tehnologiju za prikazivanje relevantnih oglasa. Za više informacija o tome
+            Prikazivanje Google AdSense oglasa je trenutno isključeno. Verifikaciona oznaka i
+            ads.txt potvrđuju nalog izdavača, ali ne učitavaju oglase. Za više informacija o tome
             kako Google koristi podatke, posetite{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               Google Privacy Policy
@@ -63,7 +63,6 @@ function Privacy() {
             <li>Pružanje i održavanje naše web stranice</li>
             <li>Poboljšanje i personalizacija korisničkog iskustva</li>
             <li>Analiza načina korišćenja sajta</li>
-            <li>Prikazivanje relevantnih oglasa</li>
             <li>Otkrivanje i sprečavanje zloupotrebe</li>
           </ul>
 
@@ -78,8 +77,10 @@ function Privacy() {
           <ul>
             <li><strong>Neophodni kolačići:</strong> Omogućavaju osnovne funkcije sajta</li>
             <li><strong>Analitički kolačići:</strong> Pomažu nam da razumemo kako korisnici koriste sajt</li>
-            <li><strong>Oglašivački kolačići:</strong> Koriste se za prikazivanje relevantnih oglasa</li>
+            <li><strong>Oglašivački kolačići:</strong> Trenutno se ne koriste za prikazivanje oglasa</li>
           </ul>
+
+          <p>Izbor analitike čuvamo u lokalnom skladištu pretraživača. Možete ga promeniti dugmetom „Podešavanja kolačića” na dnu svake stranice. Dok ne prihvatite, analitičko skladištenje je odbijeno kroz Google Consent Mode; Google oznaka se i dalje učitava i može slati signale bez kolačića.</p>
 
           <h2>5. Deljenje Podataka sa Trećim Stranama</h2>
           <p>
@@ -87,7 +88,7 @@ function Privacy() {
             Podatke možemo deliti samo sa:
           </p>
           <ul>
-            <li>Pružaocima usluga (Google Analytics, Google AdSense) u svrhu pružanja usluga</li>
+            <li>Pružaocima usluga (Google Analytics i hosting) u svrhu pružanja usluga</li>
             <li>Zakonskim organima kada je to zakonom propisano</li>
           </ul>
 
